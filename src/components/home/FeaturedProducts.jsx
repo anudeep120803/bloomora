@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 import ProductCard from '../product/ProductCard';
-import { products } from '../../data/products';
+
+import {
+  getFeaturedProducts,
+} from '../../services/productService';
 
 import './FeaturedProducts.css';
 
 function FeaturedProducts() {
-  const featuredProducts = products
-    .filter((product) => product.featured)
-    .slice(0, 4);
+  const featuredProducts = getFeaturedProducts(4);
 
   return (
     <section

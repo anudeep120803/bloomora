@@ -17,7 +17,14 @@ function ProductCard({ product }) {
     reviewCount,
     image,
     badge,
+    stock,
   } = product;
+
+  const isOutOfStock = stock <= 0;
+
+  const displayBadge = isOutOfStock
+    ? 'Out of Stock'
+    : badge;
 
   const hasDiscount = originalPrice > price;
 
@@ -33,7 +40,6 @@ function ProductCard({ product }) {
         to={`/products/${slug}`}
         className="product-card-link"
       >
-        {/* Product photograph */}
         <div className="product-card-visual">
           <img
             src={image}
@@ -43,9 +49,9 @@ function ProductCard({ product }) {
             decoding="async"
           />
 
-          {badge && (
+          {displayBadge && (
             <span className="product-card-badge">
-              {badge}
+              {displayBadge}
             </span>
           )}
 
@@ -60,7 +66,6 @@ function ProductCard({ product }) {
           </span>
         </div>
 
-        {/* Product information */}
         <div className="product-card-content">
           <span className="product-card-category">
             {categoryName}
@@ -85,7 +90,6 @@ function ProductCard({ product }) {
             </span>
           </div>
 
-          {/* Product price */}
           <div className="product-card-pricing">
             <span className="product-current-price">
               {formatCurrency(price)}

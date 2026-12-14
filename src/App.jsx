@@ -7,9 +7,11 @@ import {
 
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+
 import ScrollToTop from './components/common/ScrollToTop';
 
 import HomePage from './pages/HomePage';
+import ShopPage from './pages/ShopPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import ProductPreviewPage from './pages/ProductPreviewPage';
 
@@ -31,17 +33,21 @@ function App() {
 
           <Route
             path="/shop"
-            element={<PlaceholderPage title="Shop All" />}
+            element={<ShopPage />}
           />
 
           <Route
             path="/shop/flowers"
-            element={<PlaceholderPage title="Flowers" />}
+            element={
+              <ShopPage initialCategory="fresh-flowers" />
+            }
           />
 
           <Route
             path="/shop/plants"
-            element={<PlaceholderPage title="Plants" />}
+            element={
+              <ShopPage initialCategory="plants" />
+            }
           />
 
           <Route

@@ -1,21 +1,26 @@
 
 import { Link, useParams } from 'react-router-dom';
 
-import { products } from '../data/products';
-import { formatCurrency } from '../utils/formatCurrency';
+import {
+  getProductBySlug,
+} from '../services/productService';
+
+import {
+  formatCurrency,
+} from '../utils/formatCurrency';
 
 function ProductPreviewPage() {
   const { slug } = useParams();
 
-  const product = products.find(
-    (item) => item.slug === slug
-  );
+  const product = getProductBySlug(slug);
 
   if (!product) {
     return (
       <main className="placeholder-page">
         <div className="container placeholder-content">
-          <span className="eyebrow">BLOOMORA</span>
+          <span className="eyebrow">
+            BLOOMORA
+          </span>
 
           <h1>Product not found</h1>
 
@@ -24,7 +29,10 @@ function ProductPreviewPage() {
             does not exist.
           </p>
 
-          <Link to="/shop" className="primary-button">
+          <Link
+            to="/shop"
+            className="primary-button"
+          >
             Explore Products
           </Link>
         </div>
@@ -50,11 +58,20 @@ function ProductPreviewPage() {
         </p>
 
         <p>
+          {product.stock > 0
+            ? 'In stock'
+            : 'Currently out of stock'}
+        </p>
+
+        <p>
           Full product details and shopping
           functionality are coming soon.
         </p>
 
-        <Link to="/" className="primary-button">
+        <Link
+          to="/"
+          className="primary-button"
+        >
           Back to Home
         </Link>
       </div>

@@ -4,50 +4,71 @@
 Bring nature closer to home.
 
 Bloomora is a modern botanical e-commerce frontend
-application built using React, JavaScript, HTML and CSS.
+application built using React, JavaScript, HTML5 and CSS3.
 
-The project demonstrates an online shopping experience
-for fresh flowers, indoor plants, flowering plants and
+It demonstrates an online shopping experience for
+fresh flowers, indoor plants, flowering plants and
 gardening essentials.
-
-Bloomora is an independent portfolio project developed
-to explore frontend architecture, reusable components,
-responsive design and e-commerce workflows.
 
 ## Project Status
 
 Currently in active development.
 
-The initial storefront and homepage architecture
-have been implemented.
+The responsive storefront, navigation system and
+initial product catalogue have been implemented.
 
 ## Implemented Features
 
-- Responsive desktop and mobile navigation
+### Storefront
+
 - Custom botanical design system
-- Homepage hero and promotional sections
-- Data-driven product category cards
-- Reusable product card components
-- Featured product filtering
-- Dynamic discount calculations
-- Indian currency formatting
-- Dynamic product preview routes
+- Responsive desktop and mobile navigation
+- Premium homepage and promotional sections
+- Data-driven category cards
+- Featured product collections
 - Shop by Space navigation
 - Plant Finder promotional interface
 - Shared website footer
 - Route-based scroll management
-- Basic accessibility considerations
-- Lazy loading for below-the-fold photographs
+
+### Product Catalogue
+
+- Structured dataset containing 12 sample products
+- Reusable product card components
+- Product service layer
+- Dynamic product preview routes
+- URL-based category filtering
+- Room-based product filtering
+- Dynamic product counts
+- Indian currency formatting
+- Automatic discount calculations
+- Stock availability indicators
+- Empty-result handling
+- Responsive product grids
+- Mobile collection navigation
+
+### Frontend Practices
+
+- Component composition
+- Separation of data and presentation
+- Reusable utility functions
+- CSS Grid and Flexbox
+- CSS variables and responsive media queries
+- Semantic HTML
+- Basic keyboard accessibility
+- Lazy loading of product photographs
 
 ## Planned Features
 
-- Complete product catalogue
-- Advanced search, filtering and sorting
-- Detailed product pages
+- Expanded product catalogue
+- Advanced price and plant-care filters
+- Product sorting
+- Live search and debouncing
+- Complete product details pages
 - Shopping cart and wishlist
-- React Context API and useReducer
+- Context API and useReducer
 - LocalStorage persistence
-- Multi-step checkout and form validation
+- Multi-step checkout and validation
 - Simulated payment workflow
 - Demo order history and tracking
 - Interactive Plant Finder
@@ -83,6 +104,7 @@ have been implemented.
     │   │   └── product/
     │   ├── data/
     │   ├── pages/
+    │   ├── services/
     │   ├── utils/
     │   ├── App.jsx
     │   ├── App.css
@@ -105,54 +127,60 @@ have been implemented.
 
     git clone https://github.com/anudeep120803/bloomora.git
     cd bloomora
-    npm install
+    npm ci
 
-### Start Development Server
+### Development Server
 
     npm run dev
 
 Open the local URL displayed in the terminal.
 
-### Check Code Quality
+### Code Quality
 
     npm run lint
 
-### Create Production Build
+### Production Build
 
     npm run build
 
-The generated production files are stored in the
-dist directory.
+Production files are generated in the dist directory.
 
 ## Architecture
 
 Bloomora follows a component-based frontend architecture.
 
-Product and category data are separated from UI
-components to improve maintainability and reusability.
+The product dataset contains structured product
+information, category attributes, stock quantities
+and plant-specific properties.
 
-React Router manages application navigation, while
-custom CSS provides the responsive design system.
+The service layer provides reusable product retrieval
+and filtering functions.
+
+React components consume this data and display
+responsive shopping interfaces.
+
+React Router manages navigation and URL-based
+collection filtering.
 
 ## Project Scope
 
-Bloomora is a frontend-only portfolio demonstration.
+Bloomora is an independent frontend portfolio project.
 
 Product prices, ratings, stock quantities and reviews
-are illustrative.
+are illustrative demonstration data.
 
-The application does not currently process real orders,
+The project does not currently process real orders,
 payments or commercial transactions.
 
-Some navigation destinations are temporary pages
-that will be implemented in later development phases.
+Some application routes remain placeholders while
+additional functionality is being developed.
 
 ## Image Credits
 
 Photographs are sourced from Unsplash and Pexels.
 
-See [Image Credits](docs/image-credits.md) for source
-information and licensing details.
+See [Image Credits](docs/image-credits.md)
+for source information and licensing details.
 
 ## Developer
 
