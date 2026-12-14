@@ -1,0 +1,184 @@
+
+.space-section {
+  padding-block: var(--space-3xl);
+}
+
+/* Section heading */
+.space-section-header {
+  max-width: 650px;
+  margin-bottom: var(--space-xl);
+}
+
+.space-section-header h2 {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: var(--color-primary);
+}
+
+.space-section-header p {
+  max-width: 540px;
+  margin-top: 14px;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Shopping space grid */
+.space-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Reusable space card */
+.space-card {
+  min-width: 0;
+  min-height: 225px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 26px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  transition:
+    transform var(--transition-normal),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+/* Theme variations */
+.space-card--sage {
+  background-color: #e5ebdd;
+}
+
+.space-card--sand {
+  background-color: #ebe4db;
+}
+
+.space-card--sunlight {
+  background-color: #f0e5d1;
+}
+
+.space-card--stone {
+  background-color: #e4e8e4;
+}
+
+/* Card hover effect */
+.space-card:hover {
+  transform: translateY(-4px);
+  border-color: #a8b89c;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Icons */
+.space-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.space-card-arrow {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(36, 67, 52, 0.2);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+.space-card:hover .space-card-arrow,
+.space-card:focus-visible .space-card-arrow {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Text */
+.space-card-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.space-card-content p {
+  margin-top: 9px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #526153;
+}
+
+/* Tablet layout */
+@media (max-width: 1024px) {
+  .space-section {
+    padding-block: var(--space-2xl);
+  }
+
+  .space-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .space-section-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .space-section-header h2 {
+    font-size: 2.15rem;
+  }
+
+  .space-section-header p {
+    font-size: 0.875rem;
+  }
+
+  .space-grid {
+    gap: 14px;
+  }
+
+  .space-card {
+    min-height: 190px;
+    padding: 16px;
+    gap: 22px;
+  }
+
+  .space-card-top > svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .space-card-arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .space-card-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .space-card-content h3 {
+    font-size: 1.3rem;
+  }
+
+  .space-card-content p {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .space-grid {
+    grid-template-columns: 1fr;
+  }
+}

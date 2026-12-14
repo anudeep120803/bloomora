@@ -1,0 +1,110 @@
+
+/* Main category section */
+.category-section {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-3xl);
+}
+
+/* Section heading and navigation link */
+.category-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.category-section-intro {
+  max-width: 620px;
+}
+
+.category-section-intro h2 {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: var(--color-primary);
+}
+
+.category-section-intro p {
+  max-width: 520px;
+  margin-top: 14px;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Explore collections link */
+.category-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.category-view-all svg {
+  transition: transform var(--transition-normal);
+}
+
+.category-view-all:hover svg {
+  transform: translateX(4px);
+}
+
+/* Four-column category grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Tablet layout */
+@media (max-width: 1024px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .category-section {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-2xl);
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .category-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .category-section-intro h2 {
+    font-size: 2.15rem;
+  }
+
+  .category-section-intro p {
+    font-size: 0.875rem;
+  }
+
+  .category-view-all {
+    font-size: 0.8rem;
+  }
+
+  .category-grid {
+    gap: 24px 14px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 359px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}

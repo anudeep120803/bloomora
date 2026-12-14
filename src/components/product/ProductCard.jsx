@@ -1,0 +1,112 @@
+
+import { Link } from 'react-router-dom';
+import { Star, ArrowUpRight } from 'lucide-react';
+
+import { formatCurrency } from '../../utils/formatCurrency';
+
+import './ProductCard.css';
+
+function ProductCard({ product }) {
+  const {
+    slug,
+    name,
+    categoryName,
+    price,
+    originalPrice,
+    rating,
+    reviewCount,
+    image,
+    badge,
+  } = product;
+
+  const hasDiscount = originalPrice > price;
+
+  const discountPercentage = hasDiscount
+    ? Math.round(
+        ((originalPrice - price) / originalPrice) * 100
+      )
+    : 0;
+
+  return (
+    <article className="product-card">
+      <Link
+        to={`/products/${slug}`}
+        className="product-card-link"
+      >
+        {/* Product photograph */}
+        <div className="product-card-visual">
+          <img
+            src={image}
+            alt={name}
+            className="product-card-image"
+            loading="lazy"
+            decoding="async"
+          />
+
+          {badge && (
+            <span className="product-card-badge">
+              {badge}
+            </span>
+          )}
+
+          <span
+            className="product-card-arrow"
+            aria-hidden="true"
+          >
+            <ArrowUpRight
+              size={20}
+              strokeWidth={1.6}
+            />
+          </span>
+        </div>
+
+        {/* Product information */}
+        <div className="product-card-content">
+          <span className="product-card-category">
+            {categoryName}
+          </span>
+
+          <h3 className="product-card-name">
+            {name}
+          </h3>
+
+          <div className="product-card-rating">
+            <Star
+              size={14}
+              fill="currentColor"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+
+            <span>{rating.toFixed(1)}</span>
+
+            <span className="product-review-count">
+              ({reviewCount})
+            </span>
+          </div>
+
+          {/* Product price */}
+          <div className="product-card-pricing">
+            <span className="product-current-price">
+              {formatCurrency(price)}
+            </span>
+
+            {hasDiscount && (
+              <>
+                <s className="product-original-price">
+                  {formatCurrency(originalPrice)}
+                </s>
+
+                <span className="product-discount">
+                  {discountPercentage}% off
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+      </Link>
+    </article>
+  );
+}
+
+export default ProductCard;
