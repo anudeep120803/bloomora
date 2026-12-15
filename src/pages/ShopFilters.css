@@ -1,0 +1,219 @@
+
+/* Collection filter buttons */
+button.shop-filter-link {
+  width: 100%;
+  border: none;
+  background-color: transparent;
+  text-align: left;
+}
+
+button.shop-filter-link:hover {
+  background-color: #edf0e7;
+  color: var(--color-primary);
+}
+
+button.shop-filter-link.is-active {
+  background-color: #e5ebdd;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Reset button */
+.filter-reset-button {
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.filter-reset-button:hover {
+  color: var(--color-primary);
+}
+
+/* Price range heading */
+.price-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.price-filter-heading strong {
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Price slider */
+.price-range-input {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Minimum and maximum labels */
+.price-range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Plant preference information */
+.plant-filter-note {
+  margin-bottom: 18px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Plant preference controls */
+.advanced-filter-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.advanced-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.advanced-select-field > span {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* Select dropdown */
+.advanced-select-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.advanced-select-field select:hover {
+  border-color: var(--color-secondary);
+}
+
+/* Stock availability */
+.stock-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.stock-filter-label input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Removable filter chips */
+.shop-filter-chip {
+  min-height: 36px;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.shop-filter-chip svg {
+  flex-shrink: 0;
+}
+
+.shop-filter-chip:hover {
+  border-color: var(--color-secondary);
+}
+
+/* Clear all filters */
+.filter-clear-all {
+  min-height: 36px;
+  padding: 6px 8px;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.filter-clear-all:hover {
+  color: var(--color-primary);
+}
+
+/* Collection count information */
+.filter-count-note {
+  margin-top: 16px;
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+/* Mobile filter confirmation */
+.shop-sidebar .mobile-filter-done {
+  display: none;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  .shop-sidebar .mobile-filter-done {
+    display: inline-flex;
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--space-lg);
+  }
+
+  .shop-filter-group {
+    padding-block: 20px;
+  }
+
+  .advanced-select-field select {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-active-filters {
+    gap: 6px;
+  }
+
+  .shop-filter-chip {
+    gap: 8px;
+    padding: 7px 11px;
+    font-size: 0.75rem;
+  }
+
+  .filter-clear-all {
+    font-size: 0.75rem;
+  }
+}

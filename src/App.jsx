@@ -3,6 +3,7 @@ import {
   BrowserRouter,
   Routes,
   Route,
+  Navigate,
 } from 'react-router-dom';
 
 import Navbar from './components/layout/Navbar';
@@ -65,7 +66,11 @@ function App() {
           <Route
             path="/search"
             element={
-              <PlaceholderPage title="Search Products" />
+              <Navigate
+                to="/shop"
+                replace
+                state={{ focusSearch: true }}
+              />
             }
           />
 

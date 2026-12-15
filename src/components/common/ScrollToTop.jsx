@@ -1,17 +1,42 @@
 
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+
+import {
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 
 function ScrollToTop() {
-  const { pathname, search } = useLocation();
+  const {
+    pathname,
+    search,
+    state,
+  } = useLocation();
+
+  const navigationType = useNavigationType();
+
+  const preserveScroll =
+    state?.preserveScroll === true;
 
   useEffect(() => {
+    if (
+      preserveScroll &&
+      navigationType !== 'POP'
+    ) {
+      return;
+    }
+
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'auto',
     });
-  }, [pathname, search]);
+  }, [
+    pathname,
+    search,
+    preserveScroll,
+    navigationType,
+  ]);
 
   return null;
 }
