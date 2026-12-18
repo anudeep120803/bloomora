@@ -1,0 +1,19 @@
+/* Reuse the shared wishlist button on the product image. */
+
+.product-detail-image-wrap {
+  position: relative;
+}
+
+.product-detail-image-wrap > .wishlist-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  .product-detail-image-wrap > .wishlist-button {
+    top: 12px;
+    right: 12px;
+  }
+}

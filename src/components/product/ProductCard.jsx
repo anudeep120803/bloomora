@@ -1,12 +1,13 @@
-
 import { Link } from 'react-router-dom';
 import { Star, ArrowUpRight } from 'lucide-react';
 
 import { formatCurrency } from '../../utils/formatCurrency';
 
+import WishlistButton from './WishlistButton';
+
 import './ProductCard.css';
 
-function ProductCard({ product }) {
+export default function ProductCard({ product }) {
   const {
     slug,
     name,
@@ -35,7 +36,7 @@ function ProductCard({ product }) {
     : 0;
 
   return (
-    <article className="product-card">
+    <article className="product-card product-card--wishlist">
       <Link
         to={`/products/${slug}`}
         className="product-card-link"
@@ -109,8 +110,8 @@ function ProductCard({ product }) {
           </div>
         </div>
       </Link>
+
+      <WishlistButton product={product} />
     </article>
   );
 }
-
-export default ProductCard;
