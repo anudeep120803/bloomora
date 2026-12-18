@@ -1,213 +1,319 @@
+# Bloomora — Flower & Plant E-Commerce
 
-# Bloomora
+Bloomora is a responsive, frontend-only e-commerce application
+designed for discovering and purchasing flowers, indoor plants,
+flowering plants, and gardening essentials through a simulated
+shopping experience.
 
-Bring nature closer to home.
+The project demonstrates modern React development, component-based
+architecture, centralized state management, business logic,
+automated testing, and production deployment.
 
-Bloomora is a modern botanical e-commerce frontend
-application built using React, JavaScript, HTML5 and CSS3.
+## Live Demo
 
-It demonstrates an online shopping experience for fresh
-flowers, indoor plants, flowering plants and gardening
-essentials.
+https://bloomora-lake.vercel.app
 
-## Project Status
+## GitHub Repository
 
-Currently in active development.
+https://github.com/anudeep120803/bloomora
 
-The storefront, product catalogue, advanced filtering,
-live search and product sorting have been implemented.
+## Features
 
-## Implemented Features
+### Product Discovery
 
-### Storefront
+- Product catalogue with 12 products
+- Category-based browsing
+- Advanced product search
+- Debounced search input
+- Price-range filtering
+- Space-based product filtering
+- Product sorting
+- Product details with pricing and availability
+- Out-of-stock product handling
 
-- Custom botanical design system
-- Responsive navigation and homepage
-- Featured product collections
-- Data-driven category cards
-- Shop by Space navigation
-- Plant Finder promotional interface
-- Shared website footer
-- Route-based scroll management
+### Shopping Cart
 
-### Product Catalogue
+- Add, update, and remove products
+- Reusable shopping cart drawer
+- Stock-based quantity validation
+- Dynamic subtotal and discount calculations
+- Coupon code validation
+- Delivery charge calculations
+- Persistent cart using LocalStorage
 
-- Structured dataset containing 12 sample products
-- Reusable product card components
-- Product service layer
-- Dynamic product preview routes
-- Dynamic product counts
-- Indian currency formatting
-- Automatic discount calculations
-- Stock availability indicators
-- Responsive product grids
-- Empty-result handling
+### Wishlist
 
-### Advanced Filtering
+- Save and remove favourite products
+- Wishlist count in navigation
+- Persistent wishlist across browser refreshes
 
-- Category filtering
-- Room-based product filtering
-- Maximum price filtering
-- Sunlight filtering
-- Plant care difficulty filtering
-- Plant size filtering
-- Stock availability filtering
-- Removable filter chips
-- URL-based filter persistence
-- Combined multi-condition filtering
+### Checkout and Orders
 
-### Search and Sorting
+- Customer information validation
+- Dynamic order summary
+- Simulated UPI, card, and cash-on-delivery options
+- Payment success and failure handling
+- Unique demo order references
+- Order confirmation page
+- Persistent browser-based order history
 
-- Live case-insensitive product search
-- Search by name, category and description
-- Multi-word searching
-- Product name suggestions
-- Custom debounce hook
-- Recent search history
-- LocalStorage persistence
-- Six product sorting options
-- Combined search, filtering and sorting
-- Memoised product results
+### Plant Finder
 
-### Frontend Engineering Practices
+A rule-based recommendation system that ranks available plants
+according to user preferences, including:
 
-- Component composition
-- Service-layer architecture
-- Separation of concerns
-- Reusable utility functions
-- Custom React hooks
-- Controlled form inputs
-- CSS Grid and Flexbox
-- Responsive media queries
-- Semantic HTML
-- Basic keyboard accessibility
-- Lazy loading of photographs
+- Room or placement
+- Available sunlight
+- Preferred care level
+- Maximum budget
+
+### Bouquet Builder
+
+- Select available flower arrangements
+- Customize quantities
+- Calculate subtotal dynamically
+- Validate available stock
+- Add selected arrangements to the shopping cart
+
+### Razorpay Payment Sandbox
+
+A separate developer demonstration of Razorpay-hosted test checkout.
+
+- Configurable external test payment link
+- HTTPS and payment-domain validation
+- Independent sandbox payment experience
+- No payment API secrets stored in the frontend
+
+The Razorpay demonstration uses a fixed test payment amount and
+does not create or verify Bloomora orders.
 
 ## Technology Stack
 
-- React
-- JavaScript (ES6+)
-- HTML5
-- CSS3
-- Vite
-- React Router
-- Lucide React
-- ESLint
-- Browser LocalStorage
-- Git and GitHub
+| Technology | Purpose |
+| --- | --- |
+| React | Component-based user interface |
+| JavaScript | Application and business logic |
+| HTML5 | Semantic page structure |
+| CSS3 | Styling and responsive layouts |
+| React Router DOM | Client-side navigation |
+| Context API | Shared application state |
+| useReducer | Shopping cart state management |
+| React Hooks | State, effects, and reusable logic |
+| LocalStorage | Browser-based data persistence |
+| Lucide React | Interface icons |
+| Node.js Test Runner | Automated unit testing |
+| ESLint | Static code analysis |
+| Vite | Development and production build tooling |
+| Git and GitHub | Version control |
+| Vercel | Production deployment |
+
+## Application Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> UI[React Components and Pages]
+    UI --> R[React Router]
+    UI --> H[Custom Hooks]
+    H --> C[Context Providers]
+    C --> CR[Cart Reducer]
+    UI --> S[Services and Utilities]
+    S --> D[Local Product Data]
+    CR --> L[LocalStorage]
+    C --> L
+    S --> L
+    UI --> P[Payment Sandbox]
+    P --> RP[Razorpay Test Checkout]
+```
+
+The application separates presentation, state management,
+business rules, product data, and browser persistence into
+independent modules.
 
 ## Project Structure
 
-    bloomora/
-    ├── public/
-    │   └── images/
-    ├── src/
-    │   ├── assets/
-    │   ├── components/
-    │   │   ├── common/
-    │   │   ├── home/
-    │   │   ├── layout/
-    │   │   └── product/
-    │   ├── data/
-    │   ├── hooks/
-    │   ├── pages/
-    │   ├── services/
-    │   ├── utils/
-    │   ├── App.jsx
-    │   ├── App.css
-    │   ├── index.css
-    │   └── main.jsx
-    ├── docs/
-    ├── index.html
-    ├── package.json
-    └── README.md
+```text
+bloomora/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── cart/
+│   │   ├── common/
+│   │   ├── home/
+│   │   ├── layout/
+│   │   └── product/
+│   ├── context/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   ├── reducers/
+│   ├── services/
+│   ├── tests/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── docs/
+├── index.html
+├── package.json
+├── package-lock.json
+├── vercel.json
+├── vite.config.js
+└── README.md
+```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js compatible with the project's Vite version
+- Node.js compatible with the installed Vite version
 - npm
 - Git
 
 ### Installation
 
-    git clone https://github.com/anudeep120803/bloomora.git
-    cd bloomora
-    npm ci
+Clone the repository:
 
-### Development Server
+```bash
+git clone https://github.com/anudeep120803/bloomora.git
+```
 
-    npm run dev
+Navigate to the project directory:
 
-Open the local URL displayed in the terminal.
+```bash
+cd bloomora
+```
 
-### Code Quality
+Install dependencies:
 
-    npm run lint
+```bash
+npm ci
+```
 
-### Production Build
+Start the development server:
 
-    npm run build
+```bash
+npm run dev
+```
 
-Production files are generated in the dist directory.
+Open:
 
-## Architecture
+```text
+http://localhost:5173
+```
 
-Bloomora follows a component-based frontend architecture.
+## Optional Razorpay Sandbox Configuration
 
-Structured product data is separated from presentation
-components and accessed through a reusable service layer.
+The primary shopping workflow does not require any environment
+variables.
 
-React Router manages application navigation and stores
-catalogue preferences in URL query parameters.
+To enable the separate Razorpay sandbox demonstration, create
+a `.env.local` file in the root directory:
 
-A custom React hook debounces live product searches,
-while memoisation helps avoid unnecessary recalculation
-of the product results.
+```env
+VITE_RAZORPAY_TEST_URL=YOUR_RAZORPAY_TEST_PAYMENT_LINK
+```
 
-Browser LocalStorage is used for non-sensitive recent
-search preferences.
+Use only a valid Razorpay Test Mode payment link.
 
-## Planned Features
+Never include Razorpay API secrets, production payment credentials,
+or sensitive information in frontend environment variables.
 
-- Expanded product catalogue
-- Complete product details pages
-- Shopping cart and wishlist
-- Context API and useReducer
-- Persistent cart state
-- Multi-step checkout and validation
-- Simulated payment workflow
-- Demo order history and tracking
-- Interactive Plant Finder
-- Custom bouquet builder
-- Plant care dashboard
-- Automated frontend testing
-- Performance optimisation
-- Production deployment
+Restart the development server after updating environment variables.
 
-## Project Scope
+The hosted payment link is intentionally not configured in the
+public deployment by default.
+
+## Automated Testing
+
+The project contains 73 automated unit tests covering important
+business logic.
+
+| Testing Module | Number of Tests |
+| --- | ---: |
+| Shopping cart reducer | 13 |
+| Cart pricing and coupons | 10 |
+| Wishlist | 8 |
+| Checkout validation | 9 |
+| Order service | 12 |
+| Plant recommendations | 8 |
+| Bouquet Builder | 6 |
+| Payment URL validation | 7 |
+| Total | 73 |
+
+Run the complete test suite:
+
+```bash
+node --test src/tests/cartReducer.test.js src/tests/cartPricing.test.js src/tests/wishlist.test.js src/tests/checkoutValidation.test.js src/tests/orderService.test.js src/tests/plantRecommendation.test.js src/tests/bouquetBuilder.test.js src/tests/paymentProvider.test.js
+```
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Deployment
+
+Bloomora is deployed on Vercel using the GitHub repository.
+
+The application uses Vite's production build and a `vercel.json`
+rewrite configuration to support React Router deep links.
+
+## Design Principles
+
+- Reusable and maintainable React components
+- Separation of concerns
+- Centralized state management
+- Immutable state updates
+- Derived state for pricing calculations
+- Defensive programming and input validation
+- Responsive CSS layouts
+- Accessible labels and keyboard interactions
+- Automated testing of business rules
+
+## Project Scope and Limitations
 
 Bloomora is an independent frontend portfolio project.
 
-Product prices, ratings, stock quantities and reviews
-are illustrative demonstration data.
+- Product information is supplied by local application data.
+- Inventory validation is performed on the client.
+- Cart, wishlist, and demo orders are stored in the browser.
+- No backend server or database is connected.
+- No real user authentication is implemented.
+- No commercial orders are fulfilled.
+- Customer checkout payments are simulated.
+- The Razorpay sandbox is separate from the shopping workflow.
+- Production payment processing would require a backend and
+  server-side payment verification.
 
-The project does not currently process real orders,
-payments or commercial transactions.
+## Future Enhancements
 
-Some application routes remain placeholders while
-additional functionality is being developed.
+- Backend REST API integration
+- Database-backed products and inventory
+- Secure user authentication
+- Server-side payment verification
+- Real-time order tracking
+- Administrative inventory management
+- Persistent cross-device shopping accounts
 
-## Image Credits
+## Author
 
-Photographs are sourced from Unsplash and Pexels.
-
-See [Image Credits](docs/image-credits.md)
-for source information and licensing details.
-
-## Developer
-
-Anudeep Reddy
+**Patlola Anudeep Reddy**
 
 GitHub: https://github.com/anudeep120803
+
+## Disclaimer
+
+This application is intended for educational and portfolio
+demonstration purposes. Use fictional customer information
+and test payment credentials only.
+
+No real money is charged by Bloomora's simulated checkout.
