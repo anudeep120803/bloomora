@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import { Leaf, Code, ArrowUpRight } from 'lucide-react';
 
@@ -23,17 +22,23 @@ const footerGroups = [
     title: 'Discover',
     links: [
       { label: 'Plant Finder', path: '/plant-finder' },
+      { label: 'Bouquet Builder', path: '/bouquet-builder' },
 
       ...spaces.map((space) => ({
         label: space.name,
         path: `/shop?space=${space.slug}`,
       })),
+
+      {
+        label: 'Payment Sandbox',
+        path: '/payment-sandbox',
+      },
     ],
   },
   {
     title: 'Your Account',
     links: [
-      { label: 'My Account', path: '/account' },
+      { label: 'My Orders', path: '/account' },
       { label: 'My Wishlist', path: '/wishlist' },
       { label: 'Shopping Cart', path: '/cart' },
       { label: 'Search Products', path: '/search' },

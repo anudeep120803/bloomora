@@ -1,7 +1,6 @@
 import { CreditCard, X } from 'lucide-react';
 import { formatCurrency } from '../../utils/formatCurrency';
 import { PAYMENT_METHODS } from '../../utils/checkoutValidation';
-import RazorpayTestPanel from './RazorpayTestPanel';
 import './DemoPaymentDialog.css';
 
 function DemoPaymentDialog({
@@ -45,12 +44,12 @@ function DemoPaymentDialog({
         </div>
 
         <h2 id="demo-payment-title">
-          Demo Payment
+          {isCOD ? 'Confirm Demo Order' : 'Demo Payment'}
         </h2>
 
         <p id="demo-payment-note">
-          This is a payment simulation for Bloomora.
-          No money will be charged.
+          This is a simulated checkout.
+          No real money will be charged.
         </p>
 
         <div className="demo-payment-details">
@@ -92,8 +91,6 @@ function DemoPaymentDialog({
             Cancel
           </button>
         </div>
-
-        {!isCOD && <RazorpayTestPanel />}
       </div>
     </dialog>
   );

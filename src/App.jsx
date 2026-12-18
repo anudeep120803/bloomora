@@ -24,6 +24,7 @@ import OrderConfirmationPage from './pages/OrderConfirmationPage';
 import OrderHistoryPage from './pages/OrderHistoryPage';
 import PlantFinderPage from './pages/PlantFinderPage';
 import BouquetBuilderPage from './pages/BouquetBuilderPage';
+import PaymentSandboxPage from './pages/PaymentSandboxPage';
 
 import './App.css';
 
@@ -75,6 +76,11 @@ export default function App() {
               <Route
                 path="/bouquet-builder"
                 element={<BouquetBuilderPage />}
+              />
+
+              <Route
+                path="/payment-sandbox"
+                element={<PaymentSandboxPage />}
               />
 
               <Route
