@@ -1,14 +1,10 @@
 import { CreditCard, X } from 'lucide-react';
-
 import { formatCurrency } from '../../utils/formatCurrency';
-
-import {
-  PAYMENT_METHODS,
-} from '../../utils/checkoutValidation';
-
+import { PAYMENT_METHODS } from '../../utils/checkoutValidation';
+import RazorpayTestPanel from './RazorpayTestPanel';
 import './DemoPaymentDialog.css';
 
-export default function DemoPaymentDialog({
+function DemoPaymentDialog({
   dialogRef,
   paymentMethod,
   total,
@@ -16,11 +12,15 @@ export default function DemoPaymentDialog({
   onCancel,
 }) {
   const method = PAYMENT_METHODS.find(
-    (item) => item.value === paymentMethod
+    (item) => item.value === paymentMethod,
   );
 
-  const isCashOnDelivery =
-    paymentMethod === 'demo-cod';
+  const isCOD = paymentMethod === 'demo-cod';
+
+  function handleCancel(event) {
+    event.preventDefault();
+    onCancel();
+  }
 
   return (
     <dialog
@@ -28,27 +28,20 @@ export default function DemoPaymentDialog({
       className="demo-payment-dialog"
       aria-labelledby="demo-payment-title"
       aria-describedby="demo-payment-note"
-      onCancel={(event) => {
-        event.preventDefault();
-        onCancel();
-      }}
+      onCancel={handleCancel}
     >
       <div className="demo-payment-content">
         <button
           type="button"
           className="demo-payment-close"
-          aria-label="Cancel demo payment"
+          aria-label="Close payment dialog"
           onClick={onCancel}
         >
-          <X size={22} />
+          <X size={22} aria-hidden="true" />
         </button>
 
         <div className="demo-payment-icon">
-          <CreditCard
-            size={30}
-            strokeWidth={1.5}
-            aria-hidden="true"
-          />
+          <CreditCard size={30} aria-hidden="true" />
         </div>
 
         <h2 id="demo-payment-title">
@@ -61,7 +54,9 @@ export default function DemoPaymentDialog({
         </p>
 
         <div className="demo-payment-details">
-          <span>{method?.label}</span>
+          <p>
+            {method?.label || 'Demo Payment'}
+          </p>
 
           <strong>
             {formatCurrency(total)}
@@ -74,12 +69,12 @@ export default function DemoPaymentDialog({
             className="demo-payment-success-button"
             onClick={() => onOutcome('success')}
           >
-            {isCashOnDelivery
+            {isCOD
               ? 'Confirm Demo Order'
               : 'Simulate Successful Payment'}
           </button>
 
-          {!isCashOnDelivery && (
+          {!isCOD && (
             <button
               type="button"
               className="demo-payment-failure-button"
@@ -97,7 +92,11 @@ export default function DemoPaymentDialog({
             Cancel
           </button>
         </div>
+
+        {!isCOD && <RazorpayTestPanel />}
       </div>
     </dialog>
   );
 }
+
+export default DemoPaymentDialog;

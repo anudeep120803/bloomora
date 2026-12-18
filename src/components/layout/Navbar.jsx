@@ -35,6 +35,10 @@ const navigationLinks = [
     label: 'Plant Finder',
     path: '/plant-finder',
   },
+  {
+    label: 'Bouquet Builder',
+    path: '/bouquet-builder',
+  },
 ];
 
 export default function Navbar() {
@@ -105,10 +109,7 @@ export default function Navbar() {
                 aria-label="Search products"
                 onClick={closeMenu}
               >
-                <Search
-                  size={22}
-                  strokeWidth={1.7}
-                />
+                <Search size={22} strokeWidth={1.7} />
               </Link>
 
               <Link
@@ -117,10 +118,7 @@ export default function Navbar() {
                 aria-label={`Wishlist, ${wishlistCount} saved products`}
                 onClick={closeMenu}
               >
-                <Heart
-                  size={22}
-                  strokeWidth={1.7}
-                />
+                <Heart size={22} strokeWidth={1.7} />
 
                 {wishlistCount > 0 && (
                   <span
@@ -137,13 +135,10 @@ export default function Navbar() {
               <Link
                 to="/account"
                 className="nav-action account-action"
-                aria-label="My account"
+                aria-label="My orders"
                 onClick={closeMenu}
               >
-                <UserRound
-                  size={22}
-                  strokeWidth={1.7}
-                />
+                <UserRound size={22} strokeWidth={1.7} />
               </Link>
 
               <button
@@ -154,10 +149,7 @@ export default function Navbar() {
                 aria-controls="shopping-cart-drawer"
                 onClick={openCartDrawer}
               >
-                <ShoppingBag
-                  size={22}
-                  strokeWidth={1.7}
-                />
+                <ShoppingBag size={22} strokeWidth={1.7} />
 
                 <span
                   className="cart-count"
@@ -215,7 +207,7 @@ export default function Navbar() {
               className="mobile-nav-link"
               onClick={closeMenu}
             >
-              My Account
+              My Orders
             </NavLink>
           </div>
         </nav>

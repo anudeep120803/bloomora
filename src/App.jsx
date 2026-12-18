@@ -22,6 +22,8 @@ import WishlistPage from './pages/WishlistPage';
 import CheckoutPage from './pages/CheckoutPage';
 import OrderConfirmationPage from './pages/OrderConfirmationPage';
 import OrderHistoryPage from './pages/OrderHistoryPage';
+import PlantFinderPage from './pages/PlantFinderPage';
+import BouquetBuilderPage from './pages/BouquetBuilderPage';
 
 import './App.css';
 
@@ -67,9 +69,12 @@ export default function App() {
 
               <Route
                 path="/plant-finder"
-                element={
-                  <PlaceholderPage title="Plant Finder" />
-                }
+                element={<PlantFinderPage />}
+              />
+
+              <Route
+                path="/bouquet-builder"
+                element={<BouquetBuilderPage />}
               />
 
               <Route
