@@ -1,0 +1,147 @@
+.demo-payment-dialog {
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #dce1d5;
+  border-radius: 14px;
+  background: #faf9f4;
+  color: #244334;
+  box-shadow: 0 24px 80px rgba(25, 43, 33, 0.2);
+  overflow-y: auto;
+}
+
+.demo-payment-dialog::backdrop {
+  background: rgba(24, 43, 33, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.demo-payment-content {
+  position: relative;
+  padding: 32px;
+  text-align: center;
+}
+
+.demo-payment-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #244334;
+  cursor: pointer;
+}
+
+.demo-payment-close:hover {
+  background: #e8ede2;
+}
+
+.demo-payment-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #e8eee1;
+  color: #52734b;
+}
+
+.demo-payment-content h2 {
+  margin: 0 0 14px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.demo-payment-content > p {
+  margin: 0;
+  color: #687164;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.demo-payment-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #dce1d5;
+  border-radius: 6px;
+  background: #edf0e7;
+}
+
+.demo-payment-details span {
+  color: #687164;
+  font-size: 14px;
+}
+
+.demo-payment-details strong {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.demo-payment-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.demo-payment-actions button {
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.demo-payment-success-button {
+  border: 1px solid #244334;
+  background: #244334;
+  color: #ffffff;
+}
+
+.demo-payment-success-button:hover {
+  background: #345b47;
+}
+
+.demo-payment-failure-button {
+  border: 1px solid #d7b1a6;
+  background: #f9ebe6;
+  color: #934839;
+}
+
+.demo-payment-failure-button:hover {
+  background: #f1dcd5;
+}
+
+.demo-payment-cancel-button {
+  border: 1px solid #dce1d5;
+  background: transparent;
+  color: #687164;
+}
+
+.demo-payment-cancel-button:hover {
+  background: #eef0e8;
+}
+
+.demo-payment-actions button:focus-visible,
+.demo-payment-close:focus-visible {
+  outline: 2px solid #244334;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .demo-payment-content {
+    padding: 28px 20px;
+  }
+}

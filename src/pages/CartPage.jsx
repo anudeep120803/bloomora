@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -24,6 +23,7 @@ import {
 import { coupons } from '../utils/cartPricing';
 
 import './CartPage.css';
+import './CartCheckout.css';
 
 function CartPage() {
   const {
@@ -419,9 +419,22 @@ function CartPage() {
                 </p>
               )}
 
+              {/* Proceed to Checkout */}
+              <Link
+                to="/checkout"
+                className="cart-primary-button cart-proceed-checkout"
+              >
+                Proceed to Checkout
+
+                <ArrowRight
+                  size={19}
+                  aria-hidden="true"
+                />
+              </Link>
+
               <p className="cart-checkout-note">
-                Checkout will be available in the
-                next development phase.
+                Review your delivery information and
+                choose a demo payment method.
               </p>
 
               <p className="cart-demo-disclaimer">

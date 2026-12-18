@@ -19,6 +19,9 @@ import PlaceholderPage from './pages/PlaceholderPage';
 import ProductPreviewPage from './pages/ProductPreviewPage';
 import CartPage from './pages/CartPage';
 import WishlistPage from './pages/WishlistPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrderConfirmationPage from './pages/OrderConfirmationPage';
+import OrderHistoryPage from './pages/OrderHistoryPage';
 
 import './App.css';
 
@@ -87,14 +90,32 @@ export default function App() {
 
               <Route
                 path="/account"
-                element={
-                  <PlaceholderPage title="My Account" />
-                }
+                element={<OrderHistoryPage />}
               />
 
               <Route
                 path="/cart"
                 element={<CartPage />}
+              />
+
+              <Route
+                path="/checkout"
+                element={<CheckoutPage />}
+              />
+
+              <Route
+                path="/orders"
+                element={
+                  <Navigate
+                    to="/account"
+                    replace
+                  />
+                }
+              />
+
+              <Route
+                path="/orders/:orderId"
+                element={<OrderConfirmationPage />}
               />
 
               <Route

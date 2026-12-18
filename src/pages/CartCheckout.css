@@ -1,0 +1,17 @@
+.cart-proceed-checkout {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 24px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cart-proceed-checkout:focus-visible {
+  outline: 2px solid #244334;
+  outline-offset: 4px;
+}
